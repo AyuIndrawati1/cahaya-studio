@@ -1,0 +1,213 @@
+/* =========================================================
+   Tema Cahaya Studio — Putih Bersih + Hitam + Kuning Cahaya
+   ========================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&display=swap');
+
+:root {
+    /* Warna utama */
+    --cs-kuning: #ffc21a;        /* aksen: yang dipilih / aktif */
+    --cs-kuning-tua: #a87600;    /* teks kuning di atas putih (agar terbaca) */
+    --cs-kuning-muda: #fff5d1;   /* latar sorotan lembut */
+    --cs-gelap: #111111;         /* tombol utama & judul */
+    --cs-gelap-2: #444448;
+    --cs-teks-muda: #8a8a90;
+    --cs-latar: #f6f6f7;         /* latar halaman (abu sangat muda) */
+    --cs-abu: #f2f2f4;           /* latar kotak non-aktif */
+    --cs-garis: #e6e6e9;
+    --cs-kepala-tabel: #f4f4f6;
+
+    /* Nama lama (dipakai halaman admin) tetap berfungsi */
+    --cs-emas: var(--cs-kuning);
+    --cs-emas-tua: var(--cs-kuning-tua);
+    --cs-emas-muda: var(--cs-kuning-muda);
+
+    --bs-body-font-family: 'Rubik', system-ui, sans-serif;
+    --bs-body-font-size: .93rem;
+    --bs-body-bg: var(--cs-latar);
+    --bs-body-color: #222225;
+    --bs-border-color: var(--cs-garis);
+    --bs-border-radius: .6rem;
+    --bs-border-radius-sm: .5rem;
+    --bs-border-radius-lg: .9rem;
+    --bs-link-color-rgb: 17, 17, 17;
+    --bs-link-hover-color-rgb: 168, 118, 0;
+}
+
+body, .bg-light { background-color: var(--cs-latar) !important; }
+h1, h2, h3, h4, h5, h6, .fw-bold { color: var(--cs-gelap); }
+a { text-underline-offset: 3px; }
+
+/* ---------- Kartu ---------- */
+.card {
+    border: 1px solid var(--cs-garis);
+    border-radius: 16px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .04) !important;
+}
+
+/* ---------- Tombol ---------- */
+.btn { font-weight: 600; border-radius: 10px; transition: all .15s ease; }
+.btn-dark { background: var(--cs-gelap); border-color: var(--cs-gelap); color: #fff; }
+.btn-dark:hover, .btn-dark:focus {
+    background: #2b2b2f; border-color: #2b2b2f; color: #fff;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .18);
+}
+.btn-outline-dark { border-color: #d4d4d9; color: var(--cs-gelap); background: #fff; }
+.btn-outline-dark:hover {
+    background: var(--cs-gelap); border-color: var(--cs-gelap); color: #fff;
+}
+.btn-outline-dark.btn-dark { background: var(--cs-gelap); color: #fff; }
+.btn-warning { background: var(--cs-kuning); border-color: var(--cs-kuning); color: var(--cs-gelap); }
+.btn-warning:hover { background: #f0b200; border-color: #f0b200; color: var(--cs-gelap); }
+.btn-success { background: #1f9d55; border-color: #1f9d55; color: #fff; }
+.btn-success:hover, .btn-success:focus { background: #188646; border-color: #188646; color: #fff; }
+
+/* Tombol khusus WhatsApp */
+.btn-wa { background: #25d366; border-color: #25d366; color: #fff; font-weight: 600; }
+.btn-wa:hover, .btn-wa:focus { background: #1ebe5a; border-color: #1ebe5a; color: #fff; }
+.btn-outline-danger { color: #d13b3b; border-color: #f0c4c4; }
+.btn-outline-danger:hover { background: #fdecec; color: #b42323; border-color: #f0c4c4; }
+.btn-outline-success { color: #1f9d55; border-color: #bfe3cd; }
+.btn-outline-success:hover { background: #eaf7ef; color: #167a41; border-color: #bfe3cd; }
+.btn:disabled { opacity: .45; }
+
+/* ---------- Form ---------- */
+.form-control, .form-select { border-color: #dcdce1; border-radius: 10px; }
+.form-control:focus, .form-select:focus {
+    border-color: var(--cs-gelap);
+    box-shadow: 0 0 0 .2rem rgba(255, 194, 26, .35);
+}
+.form-check-input:checked { background-color: var(--cs-gelap); border-color: var(--cs-gelap); }
+
+/* ---------- Tabel ---------- */
+.table { --bs-table-bg: transparent; }
+.table thead th, thead.table-light th, .table-light th {
+    background: var(--cs-kepala-tabel) !important;
+    color: #6b6b72;
+    font-weight: 700;
+    font-size: .72rem;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    border-bottom: 1px solid var(--cs-garis);
+}
+.table-bordered > :not(caption) > * > * { border-color: var(--cs-garis); }
+.table tbody tr:hover > * { background: #fafafb; }
+tfoot.table-light td { background: var(--cs-kepala-tabel) !important; }
+
+/* ---------- Badge ---------- */
+.badge { font-weight: 700; border-radius: 30px; padding: .38em .75em; }
+.badge.bg-primary  { background: #e8f0fe !important; color: #1a56c4 !important; }
+.badge.bg-success  { background: #e6f6ec !important; color: #167a41 !important; }
+.badge.bg-warning  { background: var(--cs-kuning-muda) !important; color: #8a6100 !important; }
+.badge.bg-secondary{ background: #efeff2 !important; color: #6b6b72 !important; }
+.badge.bg-info     { background: #e5f4f8 !important; color: #1d7488 !important; }
+.badge.bg-danger   { background: #fdecec !important; color: #b42323 !important; }
+.badge.bg-dark     { background: var(--cs-gelap) !important; color: #fff !important; }
+
+/* ---------- Pop up ---------- */
+.modal-content { border: none; border-radius: 18px; box-shadow: 0 20px 50px rgba(0, 0, 0, .14); }
+.modal-header { border-bottom-color: var(--cs-garis); }
+.modal-footer { border-top-color: var(--cs-garis); }
+.modal-backdrop.show { opacity: .4; }
+
+/* ---------- Alert ---------- */
+.alert { border-radius: 12px; border: none; }
+.alert-success { background: #e6f6ec; color: #167a41; }
+.alert-danger  { background: #fdecec; color: #b42323; }
+.alert-warning { background: var(--cs-kuning-muda); color: #7a5600; }
+.alert-info    { background: #e5f4f8; color: #1d6f82; }
+.alert-light   { background: var(--cs-abu) !important; color: var(--cs-gelap); }
+
+/* ---------- Navbar pelanggan ---------- */
+.navbar { background: #fff !important; box-shadow: 0 1px 0 var(--cs-garis); border-bottom: none !important; }
+.navbar-brand { color: var(--cs-gelap) !important; font-weight: 800; letter-spacing: -.01em; }
+.navbar .nav-link { color: var(--cs-gelap-2); font-weight: 600; }
+.navbar .nav-link:hover { color: var(--cs-gelap); }
+.navbar .nav-link.fw-bold { color: var(--cs-gelap) !important; font-weight: 700 !important; }
+
+/* ---------- Sidebar admin & fotografer ---------- */
+.sidebar { background: #fff !important; border-right: 1px solid var(--cs-garis) !important; }
+.sidebar .nav-link { color: #3a3a3e !important; border-radius: 10px; }
+.sidebar .nav-link:hover { background: var(--cs-abu); }
+.sidebar .nav-link.active,
+.nav-pills .nav-link.active {
+    background: var(--cs-gelap) !important;
+    color: #fff !important;
+    font-weight: 600;
+}
+
+/* ---------- Tab ---------- */
+.nav-tabs { border-bottom-color: var(--cs-garis); }
+.nav-tabs .nav-link { color: #6b6b72; font-weight: 600; border: none; }
+.nav-tabs .nav-link.active { color: var(--cs-gelap); background: transparent; border-bottom: 3px solid var(--cs-kuning); font-weight: 700; }
+
+/* ---------- Footer ---------- */
+footer { background: #fff !important; border-top: 1px solid var(--cs-garis) !important; }
+
+/* ---------- Pagination ---------- */
+.page-link { color: var(--cs-gelap); border-color: var(--cs-garis); }
+.page-item.active .page-link { background: var(--cs-gelap); border-color: var(--cs-gelap); color: #fff; }
+
+/* ---------- Kalender Jadwal Operasional (FullCalendar) ---------- */
+.fc .fc-button-primary { background: var(--cs-gelap); border-color: var(--cs-gelap); }
+.fc .fc-button-primary:not(:disabled).fc-button-active,
+.fc .fc-button-primary:hover { background: var(--cs-kuning); border-color: var(--cs-kuning); color: var(--cs-gelap); }
+.fc .fc-day-today { background: var(--cs-kuning-muda) !important; }
+.fc .fc-toolbar-title { color: var(--cs-gelap); }
+
+/* ---------- Sisa gaya lama ---------- */
+.kalender .tgl.hari-ini { box-shadow: inset 0 0 0 2px var(--cs-kuning) !important; }
+.kalender .tgl.lewat { background: #f4f4f6 !important; color: #c3c3c8 !important; border-color: #eee !important; }
+.btn-jam.terisi { background: #f1f1f3 !important; color: #b5b5ba !important; border-color: #e8e8eb !important; }
+
+/* =========================================================
+   Semua kotak berwarna putih (kartu, pop up, isian, tabel)
+   ========================================================= */
+.card,
+.modal-content,
+.dropdown-menu,
+.list-group-item,
+.offcanvas,
+.accordion-item {
+    --bs-card-bg: #fff;
+    --bs-modal-bg: #fff;
+    --bs-dropdown-bg: #fff;
+    --bs-list-group-bg: #fff;
+    --bs-offcanvas-bg: #fff;
+    background-color: #fff !important;
+}
+.card-header, .card-footer { background-color: #fff; }
+
+.form-control,
+.form-select,
+.input-group-text {
+    background-color: #fff;
+}
+.form-control:disabled, .form-select:disabled { background-color: var(--cs-abu); }
+
+.table { --bs-table-bg: #fff; }
+.card .table { --bs-table-bg: transparent; }
+
+/* =========================================================
+   Ketebalan huruf Rubik (Rubik tampak lebih tebal dari font lain,
+   jadi semua ketebalan diturunkan satu tingkat agar nyaman dibaca)
+   ========================================================= */
+body { font-weight: 400; }
+b, strong, .fw-bold { font-weight: 600 !important; }
+.fw-semibold { font-weight: 500 !important; }
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 { font-weight: 600; }
+.btn { font-weight: 500; }
+.navbar-brand { font-weight: 700 !important; }
+.navbar .nav-link, .menu-utama .nav-link.aktif { font-weight: 500 !important; }
+.badge { font-weight: 500; }
+.table thead th, thead.table-light th, .table-light th { font-weight: 600; }
+
+/* Halaman pemesanan */
+.langkah-pesan .titik { font-weight: 500 !important; }
+.langkah-pesan .bulat { font-weight: 600 !important; }
+.chip-paket, .btn-tambah-paket, .durasi-atur span, .jumlah-atur span { font-weight: 500 !important; }
+.tgl-chip b { font-weight: 600 !important; }
+.tgl-chip small, .slot small, .tab-waktu button small { font-weight: 400 !important; }
+.tab-waktu button, .slot, .kotak-saran button { font-weight: 500 !important; }
+.bar-bawah .total { font-weight: 700 !important; }
+.kartu-tema .nama { font-weight: 600 !important; }
+.badge-opsional { font-weight: 600 !important; }

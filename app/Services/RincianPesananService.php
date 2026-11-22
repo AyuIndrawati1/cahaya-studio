@@ -78,14 +78,15 @@ class RincianPesananService
         $semuaPaket = collect([$paket])->merge($tambahan);
         $interval   = $this->jadwal->interval();
 
-        // ----- Durasi: minimal = jumlah durasi semua paket, dibulatkan ke kelipatan slot -----
+        // ----- Durasi: jumlah durasi semua paket, dibulatkan ke kelipatan slot -----
+        // Sesuai kebijakan studio, waktu sesi tidak bisa ditambah per menit.
+        // Jika pelanggan ingin waktu lebih lama, admin mengganti ke paket lain (menu Detail Reservasi > Ganti Paket).
         $durasiMin   = (int) $semuaPaket->sum('durasi_menit');
         $durasiDasar = (int) (ceil($durasiMin / $interval) * $interval);
-        $durasi      = max($durasiDasar, (int) $durasiDiminta);
-        $durasi      = (int) (ceil($durasi / $interval) * $interval);
+        $durasi      = $durasiDasar;
 
-        $tambahMenit   = $durasi - $durasiDasar;
-        $biayaTambahan = (int) ceil($tambahMenit / 15) * Pengaturan::angka('biaya_per_15_menit', 10000);
+        $tambahMenit   = 0;
+        $biayaTambahan = 0;
         $subtotal      = (float) $semuaPaket->sum('harga');
 
         // ----- Tema: hanya yang tersedia untuk paket, maksimal sesuai pengaturan -----

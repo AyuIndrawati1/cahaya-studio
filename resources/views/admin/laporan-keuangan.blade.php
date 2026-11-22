@@ -145,7 +145,7 @@
     <div class="card-body">
         <h6 class="fw-semibold mb-3">Daftar Transaksi</h6>
         <div class="table-responsive">
-            <table class="table table-sm align-middle small mb-0">
+            <table class="table tabel-hp table-sm align-middle small mb-0">
                 <thead class="table-light">
                     <tr><th>No</th><th>Waktu Bayar</th><th>Kode</th><th>Pelanggan</th><th>Paket</th><th>Bayar Lewat</th><th>Metode</th><th class="text-end">Jumlah</th></tr>
                 </thead>
@@ -181,7 +181,7 @@
     <div class="card-body">
         <h6 class="fw-semibold mb-3">Pengembalian Uang <span class="small text-muted fw-normal">(batal / tidak hadir)</span></h6>
         <div class="table-responsive">
-            <table class="table table-sm align-middle small mb-0">
+            <table class="table tabel-hp table-sm align-middle small mb-0">
                 <thead class="table-light">
                     <tr><th>No</th><th>Waktu Dikembalikan</th><th>Kode</th><th>Pelanggan</th><th>Status</th><th class="text-end">Jumlah</th></tr>
                 </thead>

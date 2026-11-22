@@ -211,3 +211,37 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 { font-weight: 600; }
 .bar-bawah .total { font-weight: 700 !important; }
 .kartu-tema .nama { font-weight: 600 !important; }
 .badge-opsional { font-weight: 600 !important; }
+
+/* =========================================================
+   Tampilan HP: tabel berclass .tabel-hp berubah jadi kartu
+   (judul kolom tampil di kiri tiap baris, diisi otomatis oleh skrip di layout)
+   ========================================================= */
+@media (max-width: 767.98px) {
+    .table-responsive:has(> .tabel-hp) { overflow: visible; }
+    .tabel-hp thead { display: none; }
+    .tabel-hp, .tabel-hp tbody, .tabel-hp tfoot, .tabel-hp tr, .tabel-hp td { display: block; width: 100% !important; }
+    .tabel-hp tr { background: #fff; border: 1px solid #e6e6ea; border-radius: 12px; padding: .55rem .8rem; margin-bottom: .6rem; }
+    .tabel-hp tfoot tr { background: var(--cs-abu, #f4f4f6); }
+    .tabel-hp > :not(caption) > * > * { border: 0 !important; box-shadow: none !important; background: transparent !important; }
+    .tabel-hp td { display: flex; gap: .6rem; align-items: baseline; padding: .25rem 0 !important; text-align: left !important; }
+    .tabel-hp td::before {
+        content: attr(data-label); flex: 0 0 34%;
+        font-size: .72rem; font-weight: 600; color: #8a8a92; text-transform: uppercase; letter-spacing: .03em; line-height: 1.25;
+    }
+    .tabel-hp td > .isi-sel { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+    .tabel-hp td.sel-kosong { display: none; }
+    .tabel-hp td[data-label=""]::before, .tabel-hp td[colspan]::before { display: none; }
+    .tabel-hp td[colspan] { text-align: center !important; justify-content: center; }
+    .tabel-hp tr:has(> td[colspan]:only-child) { border-style: dashed; }
+    .tabel-hp td .d-flex.justify-content-end { justify-content: flex-start !important; }
+    .tabel-hp td .form-select, .tabel-hp td .form-control { max-width: 100%; }
+}
+
+/* Tampilan HP: bar bawah halaman pemesanan & keterangan warna jam */
+@media (max-width: 576px) {
+    .bar-bawah .container { gap: .5rem !important; }
+    .bar-bawah .btn { white-space: nowrap; padding-left: .85rem !important; padding-right: .85rem !important; }
+    .bar-bawah .total { font-size: 1.02rem; }
+    .ket-warna { line-height: 1.9; }
+    .ket-warna > span { display: block; margin-left: 0 !important; line-height: 1.4; }
+}

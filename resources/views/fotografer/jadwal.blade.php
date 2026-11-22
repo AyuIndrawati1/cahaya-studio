@@ -44,6 +44,11 @@
         .sesi-kecil { font-size: .62rem; }
         .minggu { grid-template-columns: 1fr; }
         .kolom-hari { min-height: 0; }
+        /* Di HP, hari tanpa sesi dibuat satu baris agar daftar tidak terlalu panjang */
+        .kolom-hari.hari-kosong { flex-direction: row; align-items: center; }
+        .kolom-hari.hari-kosong .kepala { border-bottom: 0; flex: 0 0 140px; }
+        .kolom-hari.hari-kosong .isi { padding: .4rem .6rem; }
+        .kolom-hari.hari-kosong .kosong { text-align: right; }
     }
 </style>
 
@@ -76,7 +81,7 @@
     @unless ($kini)
         <a href="{{ $urlKini }}" class="btn btn-dark btn-sm">{{ $teksKini }}</a>
     @endunless
-    <span class="ms-auto small text-muted">
+    <span class="ms-md-auto small text-muted">
         {{ $tampilan === 'bulan' ? $hari->where('diLuar', false)->sum(fn ($h) => $h['sesi']->count()) : $jumlahSesi }} sesi {{ $tampilan === 'bulan' ? 'bulan' : 'minggu' }} ini
         <span class="ms-2"><i class="bi bi-square-fill" style="color:#212529"></i> Belum datang</span>
         <span class="ms-2"><i class="bi bi-square-fill" style="color:var(--cs-kuning)"></i> Sudah check-in</span>
@@ -126,7 +131,7 @@
 {{-- Tampilan per minggu --}}
 <div class="minggu mb-3">
     @foreach ($hari as $h)
-        <div class="kolom-hari {{ $h['tanggal']->isToday() ? 'hari-ini' : '' }}">
+        <div class="kolom-hari {{ $h['tanggal']->isToday() ? 'hari-ini' : '' }} {{ $h['sesi']->isEmpty() ? 'hari-kosong' : '' }}">
             <div class="kepala">
                 <div class="nm">{{ $h['tanggal']->translatedFormat('l') }}{{ $h['tanggal']->isToday() ? ' · Hari ini' : '' }}</div>
                 <div class="tg">{{ $h['tanggal']->translatedFormat('d M') }}</div>

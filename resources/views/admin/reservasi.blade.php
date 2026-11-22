@@ -63,7 +63,7 @@
     <div class="collapse {{ $nKosong ? 'show' : '' }}" id="isiTunggu">
         <div class="bg-white rounded-3 border mt-3 p-2">
             <div class="table-responsive">
-                <table class="table align-middle small mb-0">
+                <table class="table tabel-hp align-middle small mb-0">
                     <thead class="table-light">
                         <tr><th>Jadwal diinginkan</th><th>Pelanggan</th><th>Paket</th><th>Ketersediaan</th><th>Status</th><th class="text-end">Aksi</th></tr>
                     </thead>
@@ -152,7 +152,7 @@
 <div class="card shadow-sm">
     <div class="card-body">
         <div class="table-responsive">
-            <table class="table align-middle small mb-0">
+            <table class="table tabel-hp align-middle small mb-0">
                 <thead class="table-light">
                     <tr>
                         <th>Jadwal</th>

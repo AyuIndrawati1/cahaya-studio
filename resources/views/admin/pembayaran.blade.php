@@ -17,20 +17,20 @@
 
 {{-- ===== Ringkasan ===== --}}
 <div class="row g-3 mb-3">
-    <div class="col-md-4">
+    <div class="col-12 col-md-4">
         <div class="card h-100"><div class="card-body">
             <div class="small text-muted">Total Berhasil · {{ $awal->translatedFormat('F Y') }}</div>
             <div class="fs-4 fw-bold">Rp{{ number_format($ringkasan['total'], 0, ',', '.') }}</div>
             <div class="small text-muted">{{ $ringkasan['jumlah'] }} transaksi</div>
         </div></div>
     </div>
-    <div class="col-md-4">
+    <div class="col-6 col-md-4">
         <div class="card h-100"><div class="card-body">
             <div class="small text-muted">Bayar Online (Midtrans)</div>
             <div class="fs-4 fw-bold">Rp{{ number_format($ringkasan['online'], 0, ',', '.') }}</div>
         </div></div>
     </div>
-    <div class="col-md-4">
+    <div class="col-6 col-md-4">
         <div class="card h-100"><div class="card-body">
             <div class="small text-muted">Bayar di Studio</div>
             <div class="fs-4 fw-bold">Rp{{ number_format($ringkasan['kasir'], 0, ',', '.') }}</div>
@@ -71,7 +71,7 @@
 <div class="card">
     <div class="card-body">
         <div class="table-responsive">
-            <table class="table align-middle small mb-0">
+            <table class="table tabel-hp align-middle small mb-0">
                 <thead class="table-light">
                     <tr>
                         <th>Waktu</th>

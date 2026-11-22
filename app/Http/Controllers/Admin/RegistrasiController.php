@@ -35,7 +35,7 @@ class RegistrasiController extends Controller
             'temaPaket'    => DB::table('paket_tema')->get()->groupBy('paket_id')->map(fn ($b) => $b->pluck('tema_id')->values()),
             'addon'        => Addon::aktif()->orderBy('nama')->get(),
             'interval'     => $jadwal->interval(),
-            'biayaPer15'   => Pengaturan::angka('biaya_per_15_menit', 10000),
+            'biayaPer15'   => 0, // tambah waktu per menit tidak dipakai (diganti fitur Ganti Paket)
             'biayaTema'    => Pengaturan::angka('biaya_tema_tambahan', 10000),
             'maksTema'     => $this->rincian->maksTema(),
             'maksTambahan' => RincianPesananService::MAKS_PAKET_TAMBAHAN,

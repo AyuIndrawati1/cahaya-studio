@@ -65,7 +65,7 @@ class JadwalService
                   ->orWhere('batas_bayar', '>', now());
             })
             ->when($abaikanReservasiId, fn ($q) => $q->where('id', '!=', $abaikanReservasiId))
-            ->get(['id', 'ruang_id', 'jam_mulai', 'jam_selesai', 'status', 'batas_bayar']);
+            ->get(['id', 'kode_reservasi', 'ruang_id', 'jam_mulai', 'jam_selesai', 'status', 'batas_bayar']);
     }
 
     // Reservasi yang bertabrakan dengan rentang jam (di ruang tertentu, atau semua ruang)
@@ -100,6 +100,38 @@ class JadwalService
             Carbon::parse($mulai)->format('H:i'),
             Carbon::parse($selesai)->format('H:i')
         );
+    }
+
+    // Ganti paket (tambah waktu): apakah sesi boleh diperpanjang sampai jam selesai baru?
+    // Sesuai kebijakan studio, hanya boleh jika sesudahnya tidak ada antrean di ruang yang sama
+    // dan tidak melewati jam tutup. Hasil: null = boleh, teks = alasan tidak boleh.
+    public function cekPerpanjang(Reservasi $reservasi, string $selesaiBaru): ?string
+    {
+        $tanggal     = $reservasi->tanggal->toDateString();
+        $selesaiLama = substr($reservasi->jam_selesai, 0, 5);
+        $selesaiBaru = Carbon::parse($selesaiBaru)->format('H:i');
+
+        if ($selesaiBaru <= $selesaiLama) {
+            return null; // waktunya tidak bertambah
+        }
+
+        $operasional = $this->jamOperasional($tanggal);
+        if ($operasional && $selesaiBaru > substr($operasional[1], 0, 5)) {
+            return 'Melewati jam tutup studio ('.substr($operasional[1], 0, 5).').';
+        }
+
+        $antre = $this->yangBentrok(
+            $this->reservasiAktif($tanggal, $reservasi->id),
+            $selesaiLama,
+            $selesaiBaru,
+            $reservasi->ruang_id ? (int) $reservasi->ruang_id : null
+        )->sortBy('jam_mulai')->first();
+
+        if ($antre) {
+            return 'Ada antrean sesudahnya ('.$antre->kode_reservasi.' jam '.substr($antre->jam_mulai, 0, 5).').';
+        }
+
+        return null;
     }
 
     // Apakah rentang jam ini bentrok di SEMUA ruang?

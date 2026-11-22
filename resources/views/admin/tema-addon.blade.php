@@ -46,16 +46,16 @@
                                     @unless ($t->aktif)
                                         <span class="badge text-bg-secondary align-self-start mt-1">Nonaktif</span>
                                     @endunless
-                                    <div class="d-flex gap-1 mt-auto pt-2">
+                                    <div class="d-flex flex-wrap gap-1 mt-auto pt-2">
                                         <button type="button" class="btn btn-outline-dark btn-sm flex-grow-1"
                                             onclick="ubahTema(this)"
                                             data-url="{{ route('admin.tema.perbarui', $t) }}"
                                             data-nama="{{ $t->nama }}"
                                             data-keterangan="{{ $t->keterangan }}"
                                             data-foto="{{ $t->urlFoto() }}">Ubah</button>
-                                        <form method="POST" action="{{ route('admin.tema.status', $t) }}">
+                                        <form method="POST" action="{{ route('admin.tema.status', $t) }}" class="flex-grow-1">
                                             @csrf @method('PATCH')
-                                            <button class="btn btn-sm {{ $t->aktif ? 'btn-outline-secondary' : 'btn-success' }}">
+                                            <button class="btn btn-sm w-100 {{ $t->aktif ? 'btn-outline-secondary' : 'btn-success' }}">
                                                 {{ $t->aktif ? 'Nonaktifkan' : 'Aktifkan' }}
                                             </button>
                                         </form>

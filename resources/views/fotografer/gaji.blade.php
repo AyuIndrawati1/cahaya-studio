@@ -48,7 +48,7 @@
 <div class="card shadow-sm">
     <div class="card-body">
         <h6 class="fw-semibold mb-3">Sesi {{ $awal->translatedFormat('F Y') }}</h6>
-        <table class="table table-sm align-middle small mb-0">
+        <table class="table tabel-hp table-sm align-middle small mb-0">
             <thead class="table-light">
                 <tr><th>Tanggal</th><th>Kode</th><th>Pelanggan</th><th>Paket</th>
                     @if (in_array($skema, ['per_paket', 'persen']))<th>Gaji</th><th>Status</th>@endif

@@ -21,6 +21,13 @@
     </div>
 </div>
 
+@if ($galeri->status_pengerjaan === 'Dihapus')
+    <div class="alert alert-secondary small">
+        Foto galeri ini sudah dihapus otomatis karena masa simpannya habis.
+        Jika pelanggan meminta fotonya lagi, unggah ulang foto di bawah ini, lalu tandai <b>Siap Dikirim</b>.
+    </div>
+@endif
+
 {{-- Form unggah --}}
 <div class="card shadow-sm mb-3">
     <div class="card-body">

@@ -43,7 +43,7 @@
     @foreach ($tabList as $kunci => [$nama, $isi])
     <div class="tab-pane fade {{ $tab === $kunci ? 'show active' : '' }} card-body" id="tab-{{ $kunci }}">
         <div class="table-responsive">
-            <table class="table table-bordered align-middle small mb-0">
+            <table class="table tabel-hp table-bordered align-middle small mb-0">
                 <thead class="table-light">
                     <tr>
                         <th>Nama</th>

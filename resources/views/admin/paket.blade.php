@@ -14,7 +14,7 @@
             <button type="button" class="btn btn-dark" onclick="bukaFormPaket(null)">+ Tambah Paket</button>
         </div>
         <div class="table-responsive">
-            <table class="table table-bordered align-middle small mb-0">
+            <table class="table tabel-hp table-bordered align-middle small mb-0">
                 <thead class="table-light">
                     <tr>
                         <th>Paket</th>

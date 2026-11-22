@@ -4,7 +4,8 @@
 @section('isi')
 <p class="text-muted mt-n3">Kirim kode reservasi dan PIN kepada pelanggan agar mereka bisa membuka hasil fotonya.</p>
 
-<div class="card shadow-sm">
+{{-- Tampilan laptop: tabel --}}
+<div class="card shadow-sm d-none d-md-block">
     <div class="card-body">
         <div class="table-responsive">
             <table class="table table-bordered align-middle small mb-0">
@@ -21,59 +22,16 @@
                 </thead>
                 <tbody>
                 @forelse ($daftar as $g)
-                    @php
-                        $r = $g->reservasi;
-                        if ($g->status_pengerjaan === 'Terkirim') {
-                            $status = $g->masihAktif() ? 'Aktif' : 'Kedaluwarsa';
-                        } else {
-                            $status = $g->status_pengerjaan;
-                        }
-                        $warna = [
-                            'Diproses'     => 'bg-warning text-dark',
-                            'Siap Dikirim' => 'bg-info text-dark',
-                            'Aktif'        => 'bg-success',
-                            'Kedaluwarsa'  => 'bg-secondary',
-                            'Dihapus'      => 'bg-dark',
-                        ][$status] ?? 'bg-light text-dark';
-                        $terkunci = $g->terkunci_sampai && now()->lt($g->terkunci_sampai);
-                    @endphp
+                    @php $r = $g->reservasi; @endphp
                     <tr>
                         <td class="fw-semibold">{{ $r->kode_reservasi }}</td>
                         <td>{{ $r->pelanggan->nama }}<br><span class="text-muted">{{ $r->pelanggan->no_wa }}</span></td>
                         <td>{{ $r->fotografer->nama ?? '-' }}</td>
                         <td>{{ $g->foto_count }}</td>
-                        <td>
-                            <span class="badge {{ $warna }}">{{ $status }}</span>
-                            @if ($terkunci)
-                                <br><span class="badge bg-danger mt-1">Terkunci s.d. {{ $g->terkunci_sampai->format('H:i') }}</span>
-                            @endif
-                        </td>
+                        <td>@include('admin.partials.galeri-status', ['g' => $g])</td>
                         <td>{{ $g->aktif_sampai ? $g->aktif_sampai->translatedFormat('d M Y H:i') : '-' }}</td>
                         <td>
-                            <div class="d-flex flex-wrap gap-1">
-                                <button type="button" class="btn btn-sm btn-outline-dark" data-bs-toggle="modal" data-bs-target="#foto-{{ $g->id }}">Lihat Foto</button>
-
-                                @if ($g->status_pengerjaan === 'Siap Dikirim')
-                                    <form method="POST" action="{{ route('admin.galeri.kirim', $g) }}">
-                                        @csrf
-                                        <button class="btn btn-sm btn-dark">Kirim PIN</button>
-                                    </form>
-                                @elseif ($g->status_pengerjaan === 'Terkirim')
-                                    <form method="POST" action="{{ route('admin.galeri.kirim', $g) }}"
-                                          onsubmit="return confirm('Buat PIN baru? PIN lama tidak berlaku lagi.')">
-                                        @csrf
-                                        <button class="btn btn-sm btn-outline-primary">Kirim Ulang PIN</button>
-                                    </form>
-                                    <form method="POST" action="{{ route('admin.galeri.perpanjang', $g) }}">
-                                        @csrf
-                                        <button class="btn btn-sm btn-outline-success">Perpanjang 7 Hari</button>
-                                    </form>
-                                @elseif ($g->status_pengerjaan === 'Dihapus')
-                                    <span class="text-muted">Foto sudah dihapus (masa simpan habis)</span>
-                                @else
-                                    <span class="text-muted">Menunggu fotografer</span>
-                                @endif
-                            </div>
+                            @include('admin.partials.galeri-aksi', ['g' => $g])
                         </td>
                     </tr>
                 @empty
@@ -85,13 +43,36 @@
     </div>
 </div>
 
+{{-- Tampilan HP: kartu --}}
+<div class="d-md-none">
+    @forelse ($daftar as $g)
+        @php $r = $g->reservasi; @endphp
+        <div class="card shadow-sm mb-2">
+            <div class="card-body p-3">
+                <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                    <div>
+                        <div class="fw-semibold">{{ $r->kode_reservasi }} · {{ $r->pelanggan->nama }}</div>
+                        <div class="small text-muted">{{ $r->tanggal->translatedFormat('d M Y') }} · {{ $g->foto_count }} foto · {{ $r->fotografer->nama ?? 'Foto sendiri' }}</div>
+                    </div>
+                    <div class="text-end flex-shrink-0">@include('admin.partials.galeri-status', ['g' => $g])</div>
+                </div>
+                <div class="small text-muted mb-2">Aktif sampai: {{ $g->aktif_sampai ? $g->aktif_sampai->translatedFormat('d M Y H:i') : '-' }}</div>
+                @include('admin.partials.galeri-aksi', ['g' => $g])
+            </div>
+        </div>
+    @empty
+        <p class="text-center text-muted">Belum ada galeri.</p>
+    @endforelse
+</div>
+
 {{-- Pop up lihat foto per galeri --}}
 @foreach ($daftar as $g)
     <div class="modal fade" id="foto-{{ $g->id }}" tabindex="-1">
         <div class="modal-dialog modal-xl modal-dialog-scrollable">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Foto {{ $g->reservasi->kode_reservasi }} ({{ $g->foto_count }})</h5>
+                    <h5 class="modal-title">Hasil Foto {{ $g->reservasi->pelanggan->nama }} – {{ $g->reservasi->tanggal->translatedFormat('d F Y') }}
+                        <span class="text-muted fw-normal small">· {{ $g->reservasi->kode_reservasi }} · {{ $g->foto_count }} foto</span></h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">
@@ -121,7 +102,7 @@
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Akses Galeri {{ $p['kode'] }}</h5>
+                    <h5 class="modal-title">Hasil Foto {{ $p['nama'] }} <span class="text-muted fw-normal small">· {{ $p['kode'] }}</span></h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body text-center">

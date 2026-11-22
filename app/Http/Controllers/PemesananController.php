@@ -83,7 +83,7 @@ class PemesananController extends Controller
             'paket'        => $paket,
             'daftarPaket'  => Paket::aktif()->orderBy('harga')->get(),
             'interval'     => $jadwal->interval(),
-            'biayaPer15'   => Pengaturan::angka('biaya_per_15_menit', 10000),
+            'biayaPer15'   => 0, // tambah waktu per menit tidak dipakai (diganti fitur Ganti Paket)
             'maksTambahan' => RincianPesananService::MAKS_PAKET_TAMBAHAN,
             'promo'        => \App\Models\Promo::untukJs(),
             // Pilihan sebelumnya (saat kembali dari langkah berikutnya)

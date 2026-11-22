@@ -55,7 +55,7 @@ class GaleriController extends Controller
     // Form PIN
     public function formPin(Request $request, Galeri $galeri)
     {
-        $galeri->load('reservasi.paket');
+        $galeri->load(['reservasi.paket', 'reservasi.pelanggan']);
         $this->pastikanPemilik($request, $galeri);
 
         if (! $galeri->bisaDibuka()) {

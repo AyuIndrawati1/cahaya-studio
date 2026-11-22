@@ -143,11 +143,9 @@
 
                 <div class="row g-2 mb-2 align-items-end">
                     <div class="col-md-5">
-                        <label class="form-label small fw-semibold d-block">Waktu sesi <span class="text-muted fw-normal">(+ jika minta tambah waktu)</span></label>
+                        <label class="form-label small fw-semibold d-block">Waktu sesi</label>
                         <div class="durasi-atur">
-                            <button type="button" id="durasiKurang">−</button>
                             <span id="labelDurasi">-</span>
-                            <button type="button" id="durasiTambah">+</button>
                         </div>
                         <div class="small text-muted mt-1" id="infoDurasi"></div>
                     </div>
@@ -439,16 +437,12 @@
         const dasar = durasiDasar();
         if (!dasar) {
             $('labelDurasi').textContent = '-';
-            $('durasiKurang').disabled = $('durasiTambah').disabled = true;
             $('infoDurasi').textContent = 'Pilih paket dulu';
             return;
         }
-        if (durasi < dasar) durasi = dasar;
+        durasi = dasar; // waktu sesi selalu sesuai paket
         $('labelDurasi').textContent = `${durasi} menit`;
-        $('durasiKurang').disabled = durasi <= dasar;
-        $('durasiTambah').disabled = durasi >= 600;
-        const tambahMenit = durasi - dasar;
-        $('infoDurasi').textContent = tambahMenit > 0 ? `tambah waktu ${tambahMenit} menit (${rupiah(biayaTambahan())})` : `sesuai paket`;
+        $('infoDurasi').textContent = 'sesuai paket · ingin lebih lama? pilih paket yang durasinya lebih panjang';
     }
 
     function gambarTema() {
@@ -623,8 +617,6 @@
         modalPaket.hide();
     }));
 
-    $('durasiKurang').onclick = () => { durasi -= INTERVAL; ubahPesanan(); };
-    $('durasiTambah').onclick = () => { durasi += INTERVAL; ubahPesanan(); };
     $('tanggal').addEventListener('change', () => muatSlot());
     $('jam_mulai').addEventListener('change', () => { hitung(); muatFotografer(); });
     $('uang').addEventListener('input', hitung);

@@ -110,6 +110,7 @@ Route::middleware(['auth', 'peran:Admin'])->prefix('admin')->name('admin.')->gro
     Route::patch('/reservasi/{reservasi}/fotografer', [AdminReservasiController::class, 'tugaskan'])->name('reservasi.tugaskan');
     Route::patch('/reservasi/{reservasi}/status', [AdminReservasiController::class, 'ubahStatus'])->name('reservasi.status');
     Route::put('/reservasi/{reservasi}/jadwal', [AdminReservasiController::class, 'jadwalUlang'])->name('reservasi.jadwal-ulang');
+    Route::patch('/reservasi/{reservasi}/ganti-paket', [AdminReservasiController::class, 'gantiPaket'])->name('reservasi.ganti-paket');
     Route::patch('/reservasi/{reservasi}/checkin', [AdminReservasiController::class, 'checkin'])->name('reservasi.checkin');
     Route::post('/reservasi/{reservasi}/lunasi', [AdminReservasiController::class, 'lunasi'])->name('reservasi.lunasi');
     Route::patch('/reservasi/{reservasi}/tidak-hadir', [AdminReservasiController::class, 'tidakHadir'])->name('reservasi.tidak-hadir');

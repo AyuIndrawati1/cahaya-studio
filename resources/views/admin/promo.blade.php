@@ -15,7 +15,7 @@
             <button class="btn btn-dark btn-sm" type="button" onclick="bukaPromo(null)">+ Tambah Promo</button>
         </div>
         <div class="table-responsive">
-            <table class="table align-middle small mb-0">
+            <table class="table tabel-hp align-middle small mb-0">
                 <thead class="table-light">
                     <tr><th>Promo</th><th>Diskon</th><th>Berlaku untuk</th><th>Periode</th><th>Dipakai</th><th>Status</th><th class="text-end">Aksi</th></tr>
                 </thead>

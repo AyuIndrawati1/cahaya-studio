@@ -12,7 +12,6 @@ class PengaturanController extends Controller
     public const DAFTAR = [
         'batas_bayar_menit'           => ['Batas waktu bayar', 15, 5, 120],
         'pengembalian_persen'         => ['Uang kembali jika batal / tidak hadir', 50, 0, 100],
-        'biaya_per_15_menit'          => ['Biaya tambah waktu per 15 menit', 10000, 0, 1000000],
         'toleransi_tidak_hadir_menit' => ['Toleransi terlambat', 15, 0, 120],
         'maks_tema_per_pesanan'       => ['Maksimal tema per pesanan', 1, 1, 10],
         'biaya_tema_tambahan'         => ['Biaya tiap tema tambahan', 10000, 0, 1000000],

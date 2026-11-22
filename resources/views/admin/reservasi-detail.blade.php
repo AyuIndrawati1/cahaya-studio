@@ -70,7 +70,7 @@
                         <a href="{{ route('admin.registrasi.nota', $r) }}" class="btn btn-sm btn-outline-dark">Lihat Nota</a>
                     @endif
                 </div>
-                <table class="table table-sm small mb-0">
+                <table class="table tabel-hp table-sm small mb-0">
                     <thead class="table-light">
                         <tr><th>Waktu</th><th>Kanal</th><th>Metode</th><th>Jumlah</th><th>Status</th><th>Dicatat</th></tr>
                     </thead>
@@ -183,6 +183,36 @@
                 </details>
             </div>
         </div>
+
+        {{-- ===== Ganti paket (cara studio menambah waktu sesi) ===== --}}
+        @if ($r->status === 'Terkonfirmasi')
+            <div class="card shadow-sm mb-3">
+                <div class="card-body">
+                    <h6 class="fw-bold mb-1">Ganti Paket <span class="text-muted fw-normal small">(tambah waktu)</span></h6>
+                    <p class="small text-muted mb-2">
+                        Jika pelanggan ingin waktu lebih lama, ganti ke paket yang durasinya lebih panjang.
+                        Hanya bisa jika sesudah jadwal ini tidak ada antrean. Kekurangan bayar dilunasi lewat <b>Catat Pelunasan</b>.
+                    </p>
+                    @if ($pilihanPaket->isEmpty())
+                        <p class="small text-muted mb-0">Tidak ada paket yang waktunya lebih lama dari {{ $r->paket->nama_paket ?? 'paket ini' }}.</p>
+                    @else
+                        <form method="POST" action="{{ route('admin.reservasi.ganti-paket', $r) }}"
+                              onsubmit="return confirm('Ganti paket reservasi ini?')">
+                            @csrf @method('PATCH')
+                            <select name="paket_id" class="form-select mb-2" required>
+                                <option value="">Pilih paket pengganti</option>
+                                @foreach ($pilihanPaket as $pp)
+                                    <option value="{{ $pp['paket']->id }}" @disabled($pp['alasan'])>
+                                        {{ $pp['paket']->nama_paket }} · {{ $pp['paket']->durasi_menit }} mnt · +{{ $rp(max(0, $pp['selisih'])) }}{{ $pp['alasan'] ? ' — '.$pp['alasan'] : '' }}
+                                    </option>
+                                @endforeach
+                            </select>
+                            <button class="btn btn-outline-dark w-100"><i class="bi bi-arrow-left-right me-1"></i>Ganti Paket</button>
+                        </form>
+                    @endif
+                </div>
+            </div>
+        @endif
 
         {{-- ===== Jadwal ulang (reschedule) ===== --}}
         <div class="card shadow-sm">

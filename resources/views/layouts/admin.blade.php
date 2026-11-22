@@ -183,5 +183,26 @@
         @yield('isi')
     </main>
 </div>
+<script>
+    // Tampilan HP: beri label judul kolom pada tiap sel tabel .tabel-hp
+    document.querySelectorAll('table.tabel-hp').forEach(function (tabel) {
+        const judul = Array.from(tabel.querySelectorAll('thead th')).map(th => th.textContent.replace(/\s+/g, ' ').trim());
+        tabel.querySelectorAll('tbody tr, tfoot tr').forEach(function (baris) {
+            let kolom = 0;
+            Array.from(baris.children).forEach(function (sel) {
+                if (!sel.hasAttribute('data-label')) sel.setAttribute('data-label', sel.colSpan > 1 ? '' : (judul[kolom] || ''));
+                if (!sel.textContent.trim() && !sel.querySelector('input, select, button, a, img, form')) sel.classList.add('sel-kosong');
+                // Bungkus isi sel agar di HP tersusun rapi di sebelah kanan judul kolom
+                if (!sel.querySelector(':scope > .isi-sel')) {
+                    const isi = document.createElement('div');
+                    isi.className = 'isi-sel';
+                    while (sel.firstChild) isi.appendChild(sel.firstChild);
+                    sel.appendChild(isi);
+                }
+                kolom += sel.colSpan || 1;
+            });
+        });
+    });
+</script>
 </body>
 </html>

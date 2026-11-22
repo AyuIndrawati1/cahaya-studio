@@ -50,7 +50,7 @@
 <div class="card shadow-sm mb-3">
     <div class="card-body">
         <h6 class="fw-semibold mb-3">Rekap {{ $awal->translatedFormat('F Y') }}</h6>
-        <table class="table table-bordered align-middle small mb-0">
+        <table class="table tabel-hp table-bordered align-middle small mb-0">
             <thead class="table-light">
                 <tr>
                     <th>Fotografer</th>
@@ -112,7 +112,7 @@
 <div class="card shadow-sm">
     <div class="card-body">
         <h6 class="fw-semibold mb-3">Rincian Sesi</h6>
-        <table class="table table-sm align-middle small mb-0">
+        <table class="table tabel-hp table-sm align-middle small mb-0">
             <thead class="table-light">
                 <tr><th>Tanggal</th><th>Kode</th><th>Fotografer</th><th>Paket</th><th>Gaji</th><th>Status</th></tr>
             </thead>
@@ -168,7 +168,7 @@
                     @if ($errors->any() && old('skema'))
                         <div class="alert alert-danger small py-2">{{ $errors->first() }}</div>
                     @endif
-                    <table class="table table-sm align-middle mb-0">
+                    <table class="table tabel-hp table-sm align-middle mb-0">
                         <thead class="table-light">
                             <tr><th>Fotografer</th><th style="width:250px">Cara gaji</th><th style="width:210px">Angka</th></tr>
                         </thead>
@@ -224,7 +224,7 @@
                     @if ($errors->any() && old('gaji'))
                         <div class="alert alert-danger small py-2">{{ $errors->first() }}</div>
                     @endif
-                    <table class="table table-sm align-middle mb-0">
+                    <table class="table tabel-hp table-sm align-middle mb-0">
                         <thead class="table-light">
                             <tr><th>Paket</th><th>Harga</th><th style="width:150px">Gaji (Rp)</th></tr>
                         </thead>

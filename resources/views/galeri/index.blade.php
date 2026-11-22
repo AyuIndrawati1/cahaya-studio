@@ -21,16 +21,17 @@
             }
         @endphp
         <div class="card shadow-sm mb-3">
-            <div class="card-body d-flex align-items-center gap-3 flex-wrap">
-                <div class="rounded-3 d-flex align-items-center justify-content-center flex-shrink-0" style="width:48px;height:48px;background:var(--cs-abu)">
-                    <i class="bi {{ $tahap[0] }} fs-4"></i>
+            <div class="card-body d-flex align-items-start align-items-md-center gap-3">
+                <div class="rounded-3 d-flex align-items-center justify-content-center flex-shrink-0" style="width:44px;height:44px;background:var(--cs-abu)">
+                    <i class="bi {{ $tahap[0] }} fs-5"></i>
                 </div>
-                <div class="flex-grow-1">
+                <div class="flex-grow-1" style="min-width:0">
+                    <span class="badge {{ $tahap[3] }} d-md-none mb-1">{{ $tahap[1] }}</span>
                     <div class="fw-semibold">{{ $r->paket->nama_paket ?? '-' }} <span class="text-muted fw-normal small">· {{ $r->kode_reservasi }}</span></div>
                     <div class="small text-muted">{{ $r->tanggal->translatedFormat('l, d F Y') }} · {{ substr($r->jam_mulai, 0, 5) }}–{{ substr($r->jam_selesai, 0, 5) }}</div>
                     <div class="small mt-1">{{ $tahap[2] }}</div>
                 </div>
-                <span class="badge {{ $tahap[3] }}">{{ $tahap[1] }}</span>
+                <span class="badge {{ $tahap[3] }} d-none d-md-inline-block flex-shrink-0">{{ $tahap[1] }}</span>
             </div>
 
             @if ($g && $g->bisaDibuka())

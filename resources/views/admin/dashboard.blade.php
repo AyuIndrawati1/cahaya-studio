@@ -14,7 +14,7 @@
 
 {{-- ===== Kartu ringkasan ===== --}}
 <div class="row g-3 mb-3">
-    <div class="col-md-3">
+    <div class="col-6 col-md-3">
         <a href="{{ route('admin.reservasi.index') }}" class="text-decoration-none">
             <div class="card shadow-sm h-100"><div class="card-body">
                 <div class="small text-muted">Reservasi {{ now()->translatedFormat('F Y') }}</div>
@@ -23,7 +23,7 @@
             </div></div>
         </a>
     </div>
-    <div class="col-md-3">
+    <div class="col-6 col-md-3">
         <a href="{{ route('admin.reservasi.index', ['tab' => 'menunggu']) }}" class="text-decoration-none">
             <div class="card shadow-sm h-100"><div class="card-body">
                 <div class="small text-muted">Menunggu Pembayaran</div>
@@ -31,7 +31,7 @@
             </div></div>
         </a>
     </div>
-    <div class="col-md-3">
+    <div class="col-6 col-md-3">
         <a href="{{ route('admin.galeri.index') }}" class="text-decoration-none">
             <div class="card shadow-sm h-100"><div class="card-body">
                 <div class="small text-muted">Galeri Aktif</div>
@@ -39,7 +39,7 @@
             </div></div>
         </a>
     </div>
-    <div class="col-md-3">
+    <div class="col-6 col-md-3">
         <div class="card shadow-sm h-100"><div class="card-body">
             <div class="small text-muted">Pendapatan {{ now()->translatedFormat('F Y') }}</div>
             <div class="fs-4 fw-bold text-dark">Rp{{ number_format($ringkasan['pendapatan_bulan'], 0, ',', '.') }}</div>
@@ -148,7 +148,7 @@
             <h6 class="fw-semibold mb-0">Jadwal Hari Ini</h6>
             <a href="{{ route('admin.reservasi.index', ['tab' => 'hari-ini']) }}" class="btn btn-sm btn-dark">Check-in &amp; Pelunasan</a>
         </div>
-        <table class="table table-sm align-middle small mb-0">
+        <table class="table tabel-hp table-sm align-middle small mb-0">
             <thead class="table-light">
                 <tr><th>Jam</th><th>Kode</th><th>Pelanggan</th><th>Paket</th><th>Fotografer</th><th>Status</th></tr>
             </thead>

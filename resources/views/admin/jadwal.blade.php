@@ -20,6 +20,10 @@
     #kalender .fc-button { padding: .2rem .55rem; font-size: .8rem; text-transform: capitalize; }
     #kalender .fc-timegrid-slot { height: 1.6rem; }
     #kalender .fc-event { font-size: .75rem; }
+    @media (max-width: 767.98px) {
+        #kalender .fc-toolbar-title { font-size: .95rem; }
+        #kalender .fc-header-toolbar { gap: .4rem; }
+    }
 </style>
 
 @if ($errors->any())
@@ -32,12 +36,12 @@
         <input type="text" id="cariKode" class="form-control" placeholder="Cari kode reservasi, mis. CS-0005">
         <button class="btn btn-dark" id="tombolCari">Cari</button>
     </div>
-    <div class="d-flex gap-2 align-items-center small">
+    <div class="d-flex flex-wrap gap-2 align-items-center small">
         <span class="badge" style="background:#0d6efd">Terbooking</span>
         <span class="badge text-dark" style="background:#ffc107">Menunggu bayar</span>
         <span class="badge" style="background:#198754">Selesai</span>
         <span class="badge text-dark border" style="background:#f8d7da">Libur</span>
-        <button class="btn btn-outline-dark btn-sm ms-2" data-bs-toggle="modal" data-bs-target="#popupJam">Atur Jam Buka</button>
+        <button class="btn btn-outline-dark btn-sm ms-sm-2 text-nowrap" data-bs-toggle="modal" data-bs-target="#popupJam">Atur Jam Buka</button>
     </div>
 </div>
 <div id="pesanCari" class="small mb-2"></div>
@@ -64,7 +68,7 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body">
-                <table class="table table-bordered align-middle small mb-0">
+                <table class="table tabel-hp table-bordered align-middle small mb-0">
                     <thead class="table-light">
                         <tr><th>Hari</th><th>Buka</th><th>Tutup</th><th class="text-center">Libur rutin</th></tr>
                     </thead>
@@ -150,10 +154,16 @@ document.addEventListener('DOMContentLoaded', function () {
     const jamAkhir  = @json($jamAkhir);
     let sorotId = null;
 
+    // Di HP layar sempit: tampil per hari, tombol pilihan tampilan dipindah ke bawah
+    const layarHp = window.innerWidth < 768;
+
     const kalender = new FullCalendar.Calendar(document.getElementById('kalender'), {
         locale: 'id',
-        initialView: 'timeGridWeek',
-        headerToolbar: { left: 'prev,next today', center: 'title', right: 'dayGridMonth,timeGridWeek,timeGridDay,listWeek' },
+        initialView: layarHp ? 'timeGridDay' : 'timeGridWeek',
+        headerToolbar: layarHp
+            ? { left: 'prev,next', center: 'title', right: 'today' }
+            : { left: 'prev,next today', center: 'title', right: 'dayGridMonth,timeGridWeek,timeGridDay,listWeek' },
+        footerToolbar: layarHp ? { center: 'dayGridMonth,timeGridDay,listWeek' } : false,
         buttonText: { today: 'Hari ini', month: 'Bulan', week: 'Minggu', day: 'Hari', list: 'Daftar' },
         noEventsText: 'Tidak ada reservasi pada rentang ini.',
         slotMinTime: jamAwal,
@@ -163,7 +173,7 @@ document.addEventListener('DOMContentLoaded', function () {
         allDayText: 'Libur',
         businessHours: jamKerja,
         nowIndicator: true,
-        height: window.innerHeight - 230,
+        height: layarHp ? Math.max(520, window.innerHeight - 200) : window.innerHeight - 230,
         expandRows: true,
         events: urlData,
 

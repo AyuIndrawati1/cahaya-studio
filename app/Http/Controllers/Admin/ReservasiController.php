@@ -11,7 +11,10 @@ use App\Models\ProfilStudio;
 use App\Models\Reservasi;
 use App\Services\FotograferService;
 use App\Services\JadwalService;
+use App\Services\RincianPesananService;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class ReservasiController extends Controller
 {
@@ -100,14 +103,134 @@ class ReservasiController extends Controller
         ]);
     }
 
-    public function detail(Reservasi $reservasi)
+    public function detail(Reservasi $reservasi, JadwalService $jadwal, FotograferService $fotografer)
     {
         $reservasi->load(['pelanggan', 'paket', 'fotografer', 'ruang', 'pembayaran.admin', 'item.paket', 'tema.tema', 'addon.addon']);
 
+        // Pilihan paket pengganti (untuk tambah waktu) beserta keterangan bisa / tidaknya
+        $pilihanPaket = collect();
+        if ($reservasi->status === 'Terkonfirmasi' && $reservasi->paket) {
+            $pilihanPaket = $this->paketPengganti($reservasi)->map(function ($p) use ($reservasi, $jadwal, $fotografer) {
+                $hasil = $this->hitungGantiPaket($reservasi, $p, $jadwal, $fotografer);
+
+                return ['paket' => $p, 'selisih' => $hasil['selisih'], 'alasan' => $hasil['alasan']];
+            });
+        }
+
         return view('admin.reservasi-detail', [
-            'r'      => $reservasi,
-            'status' => self::STATUS,
+            'r'            => $reservasi,
+            'status'       => self::STATUS,
+            'pilihanPaket' => $pilihanPaket,
         ]);
+    }
+
+    // Paket yang boleh dipilih saat ganti paket: kategori sama, aktif, durasinya lebih lama, harganya tidak lebih murah
+    // (contoh: Self Studio Basic -> Self Studio Standart / Premium)
+    private function paketPengganti(Reservasi $reservasi)
+    {
+        $lama = $reservasi->paket;
+
+        return Paket::aktif()
+            ->where('kategori', $lama->kategori)
+            ->where('id', '!=', $lama->id)
+            ->where('durasi_menit', '>', $lama->durasi_menit)
+            ->where('harga', '>=', $lama->harga)
+            ->orderBy('durasi_menit')->orderBy('harga')
+            ->get();
+    }
+
+    // Hitung hasil ganti paket: durasi, jam selesai, harga baru, dan alasan jika tidak bisa
+    private function hitungGantiPaket(Reservasi $reservasi, Paket $baru, JadwalService $jadwal, FotograferService $fotografer): array
+    {
+        $lama     = $reservasi->paket;
+        $interval = $jadwal->interval();
+
+        // Durasi baru = durasi semua paket dengan paket utama diganti (dibulatkan ke kelipatan slot)
+        $menitLama = $reservasi->item->isNotEmpty() ? (int) $reservasi->item->sum('durasi_menit') : (int) $lama->durasi_menit;
+        $menitBaru = $menitLama - (int) $lama->durasi_menit + (int) $baru->durasi_menit;
+        $lebih     = max(0, (int) $reservasi->durasi_menit - (int) (ceil($menitLama / $interval) * $interval)); // waktu tambahan lama (data lama)
+        $durasi    = (int) (ceil($menitBaru / $interval) * $interval) + $lebih;
+        $selesai   = Carbon::parse($reservasi->jam_mulai)->addMinutes($durasi)->format('H:i');
+
+        // Harga baru: harga paket utama diganti, biaya orang dihitung ulang
+        $biayaOrang = app(RincianPesananService::class)->biayaOrang($baru, max(1, (int) $reservasi->jumlah_orang));
+        $subtotal   = (float) $reservasi->subtotal - (float) $lama->harga + (float) $baru->harga;
+        $total      = max(0, $subtotal + (float) $reservasi->biaya_tambahan + (float) $reservasi->biaya_tema
+                        + (float) $reservasi->biaya_addon + (float) ($biayaOrang ?? 0) - (float) $reservasi->diskon);
+
+        $alasan = $jadwal->cekPerpanjang($reservasi, $selesai);
+        if (! $alasan && $biayaOrang === null) {
+            $alasan = 'Paket ini maksimal '.$baru->maks_orang.' orang.';
+        }
+        if (! $alasan && $reservasi->fotografer_id) {
+            $alasan = $fotografer->cekPenugasan($reservasi->fotografer_id, $reservasi->tanggal->toDateString(),
+                substr($reservasi->jam_mulai, 0, 5), $selesai, $reservasi->id);
+        }
+
+        return [
+            'durasi'     => $durasi,
+            'selesai'    => $selesai,
+            'subtotal'   => $subtotal,
+            'biayaOrang' => (float) ($biayaOrang ?? 0),
+            'total'      => $total,
+            'selisih'    => $total - (float) $reservasi->total_harga,
+            'alasan'     => $alasan,
+        ];
+    }
+
+    // Ganti paket = cara studio menambah waktu sesi.
+    // Hanya bisa jika sesudahnya tidak ada antrean. Kekurangan bayar dilunasi lewat tombol Lunasi.
+    public function gantiPaket(Request $request, Reservasi $reservasi, JadwalService $jadwal, FotograferService $fotografer)
+    {
+        $data = $request->validate(['paket_id' => 'required|exists:paket,id'], ['paket_id.required' => 'Pilih paket pengganti.']);
+
+        if ($reservasi->status !== 'Terkonfirmasi') {
+            return back()->with('gagal', "Reservasi berstatus {$reservasi->status} tidak bisa ganti paket.");
+        }
+
+        $reservasi->load(['paket', 'item']);
+        $baru = $this->paketPengganti($reservasi)->firstWhere('id', (int) $data['paket_id']);
+        if (! $baru) {
+            return back()->with('gagal', 'Paket tersebut tidak bisa dipilih. Pilih paket yang waktunya lebih lama.');
+        }
+
+        try {
+            $hasil = DB::transaction(function () use ($reservasi, $baru, $jadwal, $fotografer) {
+                $jadwal->kunciJadwal(); // periksa ulang tepat sebelum menyimpan (anti bentrok)
+                $hasil = $this->hitungGantiPaket($reservasi, $baru, $jadwal, $fotografer);
+                if ($hasil['alasan']) {
+                    throw new \RuntimeException('Tidak bisa ganti paket: '.$hasil['alasan']);
+                }
+
+                $lama    = $reservasi->paket;
+                $catatan = trim(($reservasi->catatan ? $reservasi->catatan."\n" : '')
+                    .'Ganti paket '.now()->format('d/m H:i').': '.$lama->nama_paket.' ('.$lama->durasi_menit.' mnt) → '
+                    .$baru->nama_paket.' ('.$baru->durasi_menit.' mnt).');
+
+                // Paket utama di daftar item ikut diganti
+                $item = $reservasi->item->firstWhere('paket_id', $lama->id);
+                $item?->update(['paket_id' => $baru->id, 'durasi_menit' => $baru->durasi_menit, 'harga' => $baru->harga]);
+
+                $reservasi->update([
+                    'paket_id'     => $baru->id,
+                    'durasi_menit' => $hasil['durasi'],
+                    'jam_selesai'  => $hasil['selesai'],
+                    'subtotal'     => $hasil['subtotal'],
+                    'biaya_orang'  => $hasil['biayaOrang'],
+                    'total_harga'  => $hasil['total'],
+                    'catatan'      => $catatan,
+                ]);
+
+                return $hasil;
+            });
+        } catch (\RuntimeException $e) {
+            return back()->with('gagal', $e->getMessage());
+        }
+
+        $sisa = $reservasi->fresh()->sisaTagihan();
+
+        return back()->with('sukses', "{$reservasi->kode_reservasi} diganti ke paket {$baru->nama_paket}. Sesi selesai jam {$hasil['selesai']}."
+            .($sisa > 0 ? ' Kekurangan bayar Rp'.number_format($sisa, 0, ',', '.').', klik Catat Pelunasan.' : ''));
     }
 
     public function tugaskan(Request $request, Reservasi $reservasi, FotograferService $fotografer)

@@ -13,7 +13,6 @@
             $kolom('pengembalian_persen', '%', 'Persen dari uang yang sudah dibayar yang dikembalikan saat pesanan batal atau pelanggan tidak hadir. Isi 0 jika tidak dikembalikan.'),
         ]],
         ['Sesi Pemotretan', 'bi-clock', [
-            $kolom('biaya_per_15_menit', '/ 15 menit', 'Dikenakan jika pelanggan minta tambah waktu sesi (diatur di Registrasi).', 'Rp'),
             $kolom('toleransi_tidak_hadir_menit', 'menit', 'Setelah lewat waktu ini dari jam mulai, pelanggan yang belum datang boleh ditandai Tidak Hadir.'),
         ]],
         ['Tema / Background', 'bi-palette', [

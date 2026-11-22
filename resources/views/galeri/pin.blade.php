@@ -8,9 +8,9 @@
             <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-2" style="width:60px;height:60px;background:var(--cs-kuning-muda)">
                 <i class="bi bi-shield-lock fs-3"></i>
             </div>
-            <h5 class="fw-bold mb-1">Galeri {{ $galeri->reservasi->kode_reservasi }}</h5>
+            <h5 class="fw-bold mb-1">Hasil Foto {{ $galeri->reservasi->pelanggan->nama ?? '' }} – {{ $galeri->reservasi->tanggal->translatedFormat('d F Y') }}</h5>
             <p class="text-muted small mb-4">
-                {{ $galeri->reservasi->paket->nama_paket ?? '' }} · {{ $galeri->reservasi->tanggal->translatedFormat('d F Y') }}<br>
+                {{ $galeri->reservasi->kode_reservasi }} · {{ $galeri->reservasi->paket->nama_paket ?? '' }}<br>
                 Masukkan PIN galeri. PIN dapat dilihat di menu <a href="{{ route('galeri.index') }}">Galeri Foto</a>.
             </p>
 

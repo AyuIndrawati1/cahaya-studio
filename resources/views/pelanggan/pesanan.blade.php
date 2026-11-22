@@ -92,7 +92,7 @@
                             {{ $w->tanggal->translatedFormat('l, d F Y') }} · {{ $w->jam ? 'jam '.substr($w->jam, 0, 5) : 'jam berapa saja' }}
                         </div>
                     </div>
-                    <div class="d-flex align-items-center gap-2">
+                    <div class="d-flex align-items-center gap-2 flex-wrap">
                         <span class="badge {{ $w->status === 'Dihubungi' ? 'bg-info' : 'bg-warning' }}">{{ $w->status === 'Dihubungi' ? 'Sudah dikabari studio' : 'Menunggu jadwal kosong' }}</span>
                         <form method="POST" action="{{ route('daftar-tunggu.batal', $w) }}" onsubmit="return confirm('Batalkan daftar tunggu ini?')">
                             @csrf @method('PATCH')
@@ -110,38 +110,38 @@
     @forelse ($riwayat as $r)
         @php($g = $galeri->get($r->id))
         <div class="card mb-2">
-            <div class="card-body py-2 d-flex justify-content-between align-items-center flex-wrap gap-2">
-                <div>
-                    <span class="fw-semibold">{{ $r->kode_reservasi }}</span> · {{ $r->paket->nama_paket }}
-                    <div class="small text-muted">{{ $r->tanggal->translatedFormat('d F Y') }}</div>
+            <div class="card-body py-2">
+                <div class="d-flex justify-content-between align-items-start gap-2">
+                    <div>
+                        <span class="fw-semibold">{{ $r->kode_reservasi }}</span> · {{ $r->paket->nama_paket }}
+                        <div class="small text-muted">{{ $r->tanggal->translatedFormat('d F Y') }}</div>
+                    </div>
+                    <span class="badge {{ $warna[$r->status] ?? 'bg-light text-dark' }} flex-shrink-0">{{ $r->status }}</span>
                 </div>
-                <div class="text-end">
-                    <span class="badge {{ $warna[$r->status] ?? 'bg-light text-dark' }}">{{ $r->status }}</span>
-                    @if ((float) $r->pengembalian > 0)
-                        <div class="small mt-1">
-                            Uang kembali Rp{{ number_format($r->pengembalian, 0, ',', '.') }} ·
-                            @if ($r->dikembalikan_pada)
-                                <span class="text-success">sudah dikembalikan</span>
-                            @else
-                                <span class="text-muted">sedang diproses admin</span>
-                            @endif
-                        </div>
-                    @endif
-                    @if ($r->status === 'Selesai')
-                        <div class="mt-1 d-flex gap-1 justify-content-end flex-wrap">
-                            @if ($r->pembayaran->where('status', 'Berhasil')->isNotEmpty())
-                                <a href="{{ route('bayar.invoice', $r) }}" class="btn btn-sm btn-outline-dark"><i class="bi bi-receipt"></i></a>
-                            @endif
-                            @if ($g && $g->bisaDibuka())
-                                <span class="small text-success"><i class="bi bi-check-circle me-1"></i>Hasil foto siap</span>
-                            @elseif ($g && in_array($g->status_pengerjaan, ['Terkirim', 'Dihapus']))
-                                <span class="small text-muted">Masa aktif galeri berakhir</span>
-                            @else
-                                <span class="small text-muted">Hasil foto sedang diproses</span>
-                            @endif
-                        </div>
-                    @endif
-                </div>
+                @if ((float) $r->pengembalian > 0)
+                    <div class="small mt-1 text-md-end">
+                        Uang kembali Rp{{ number_format($r->pengembalian, 0, ',', '.') }} ·
+                        @if ($r->dikembalikan_pada)
+                            <span class="text-success">sudah dikembalikan</span>
+                        @else
+                            <span class="text-muted">sedang diproses admin</span>
+                        @endif
+                    </div>
+                @endif
+                @if ($r->status === 'Selesai')
+                    <div class="mt-1 d-flex gap-2 align-items-center justify-content-between justify-content-md-end flex-wrap">
+                        @if ($g && $g->bisaDibuka())
+                            <span class="small text-success"><i class="bi bi-check-circle me-1"></i>Hasil foto siap</span>
+                        @elseif ($g && in_array($g->status_pengerjaan, ['Terkirim', 'Dihapus']))
+                            <span class="small text-muted">Masa aktif galeri berakhir</span>
+                        @else
+                            <span class="small text-muted">Hasil foto sedang diproses</span>
+                        @endif
+                        @if ($r->pembayaran->where('status', 'Berhasil')->isNotEmpty())
+                            <a href="{{ route('bayar.invoice', $r) }}" class="btn btn-sm btn-outline-dark py-0" title="Bukti bayar"><i class="bi bi-receipt me-1"></i>Bukti</a>
+                        @endif
+                    </div>
+                @endif
             </div>
 
             {{-- Galeri Digital Privat: PIN tampil di akun, galeri dibuka dari sini --}}

@@ -1,5 +1,5 @@
 @extends('layouts.admin')
-@section('judul', 'Galeri '.$galeri->reservasi->kode_reservasi)
+@section('judul', 'Hasil Foto '.$galeri->reservasi->pelanggan->nama.' – '.$galeri->reservasi->tanggal->translatedFormat('d F Y'))
 
 @section('isi')
 <a href="{{ route('admin.galeri.index') }}" class="btn btn-link px-0 mt-n3 mb-2">&larr; Kembali ke Galeri</a>

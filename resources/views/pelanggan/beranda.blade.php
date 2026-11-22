@@ -104,7 +104,7 @@
 
 {{-- ===== HERO ===== --}}
 <section class="hero">
-    <div class="row align-items-center g-5">
+    <div class="row align-items-center g-4 g-lg-5">
         <div class="col-lg-6">
             <span class="label-bagian">Studio Foto{{ $profil?->tahun_berdiri ? ' · Sejak '.$profil->tahun_berdiri : '' }}</span>
             <h1 class="mb-3">{{ $nama }}<br><span class="sorot">{{ $profil->slogan ?? 'Abadikan momen terbaikmu' }}</span></h1>

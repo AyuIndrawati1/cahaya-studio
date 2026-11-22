@@ -83,6 +83,20 @@ class UnggahController extends Controller
 
         $galeri = $this->galeriUntuk($reservasi);
 
+        // Unggah ulang: galeri yang fotonya sudah dihapus otomatis dibuka lagi.
+        // Status kembali "Diproses", lalu alurnya sama seperti awal
+        // (fotografer menandai siap -> admin mengirim PIN baru dengan masa aktif baru).
+        $unggahUlang = $galeri->status_pengerjaan === 'Dihapus';
+        if ($unggahUlang) {
+            $galeri->update([
+                'status_pengerjaan' => 'Diproses',
+                'aktif_sampai'      => null,
+                'hapus_pada'        => null,
+                'percobaan_gagal'   => 0,
+                'terkunci_sampai'   => null,
+            ]);
+        }
+
         foreach ($request->file('foto') as $file) {
             // Disimpan di storage/app/private (tidak bisa diakses langsung lewat URL)
             $path = $file->store('galeri/'.$galeri->id, 'local');
@@ -94,7 +108,8 @@ class UnggahController extends Controller
             ]);
         }
 
-        return back()->with('sukses', count($request->file('foto')).' foto berhasil diunggah.');
+        return back()->with('sukses', count($request->file('foto')).' foto berhasil diunggah.'
+            .($unggahUlang ? ' Galeri dibuka lagi, tandai Siap Dikirim agar admin dapat mengirim PIN baru.' : ''));
     }
 
     public function hapus(Request $request, Foto $foto)

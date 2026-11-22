@@ -1,13 +1,12 @@
 @extends('layouts.pelanggan')
-@section('judul', 'Galeri '.$galeri->reservasi->kode_reservasi)
+@section('judul', 'Hasil Foto '.$galeri->reservasi->pelanggan->nama)
 
 @section('isi')
 <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
     <div>
-        <h4 class="fw-bold mb-1">Hasil Foto {{ $galeri->reservasi->kode_reservasi }}</h4>
+        <h4 class="fw-bold mb-1">Hasil Foto {{ $galeri->reservasi->pelanggan->nama }} – {{ $galeri->reservasi->tanggal->translatedFormat('d F Y') }}</h4>
         <div class="text-muted small">
-            {{ $galeri->reservasi->pelanggan->nama }} · {{ $galeri->reservasi->paket->nama_paket }} ·
-            {{ $galeri->reservasi->tanggal->translatedFormat('d F Y') }} · {{ $galeri->foto->count() }} foto
+            {{ $galeri->reservasi->kode_reservasi }} · {{ $galeri->reservasi->paket->nama_paket }} · {{ $galeri->foto->count() }} foto
         </div>
         <div class="small text-danger mt-1">
             Galeri aktif sampai {{ $galeri->aktif_sampai->translatedFormat('d F Y H:i') }} WIB. Segera unduh fotomu.

@@ -41,7 +41,7 @@
             @csrf
             <input type="file" name="foto[]" multiple accept="image/jpeg,image/png" class="form-control" style="max-width:420px" required>
             <button class="btn btn-dark">Unggah</button>
-            <span class="small text-muted">JPG/PNG, maks. 10 MB per foto, maks. 20 foto sekali unggah.</span>
+            <span class="small text-muted">JPG/PNG, maks. 10 MB per foto.</span>
         </form>
     </div>
 </div>

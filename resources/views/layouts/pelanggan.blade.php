@@ -7,7 +7,7 @@
     <title>@yield('judul') | {{ $studio->nama_studio ?? 'Studio Foto' }}</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <link href="{{ asset('css/cahaya.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/cahaya.css') }}?v={{ filemtime(public_path('css/cahaya.css')) }}" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <style>
         .navbar { padding-top: .65rem; padding-bottom: .65rem; position: sticky; top: 0; z-index: 1020; }

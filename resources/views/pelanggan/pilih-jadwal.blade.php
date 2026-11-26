@@ -91,6 +91,16 @@
         .tab-waktu button { font-size:.74rem; }
         .bar-bawah .info { display:none; }
     }
+    /* Tampilan HP: total di baris atas, tombol Kembali & Selanjutnya di baris bawah */
+    @media (max-width:576px) {
+        body { padding-bottom:120px; }
+        .bar-bawah .container { flex-wrap:wrap; gap:.5rem !important; }
+        .bar-bawah .container > .text-end { order:-1; width:100%; display:flex; justify-content:space-between; align-items:baseline; text-align:left !important; }
+        .bar-bawah .container > .text-end .lh-1 { line-height:1.5 !important; }
+        .bar-bawah .btn { white-space:nowrap; padding-top:.55rem; padding-bottom:.55rem; }
+        .bar-bawah .btn-outline-dark { flex:0 0 auto; padding-left:.9rem !important; padding-right:.9rem !important; }
+        .bar-bawah .btn-dark { flex:1 1 auto; }
+    }
 </style>
 
 @if ($errors->any())
